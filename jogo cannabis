@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jogo/Apresentação: Cannabis em Animais — Quiz Interativo</title>
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--accent:#7dd3fc;--muted:#94a3b8;--good:#22c55e;--bad:#ef4444}
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071028 0%, #071b2a 100%);color:#e6eef8}
+    .container{max-width:1000px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    header h1{font-size:20px;margin:0}
+    .controls{margin-left:auto;display:flex;gap:8px}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:8px 12px;border-radius:10px;color:inherit;cursor:pointer}
+    .stage{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .slide{display:none}
+    .slide.active{display:block}
+    h2{margin-top:0}
+    .nav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:18px}
+    .progress{height:10px;border-radius:10px;background:rgba(255,255,255,0.04);overflow:hidden}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#60a5fa)}
+    .quiz-options{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+    .option{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.05);cursor:pointer}
+    .option:hover{transform:translateY(-3px);transition:all .15s}
+    .option.correct{border:2px solid var(--good);background:rgba(34,197,94,0.06)}
+    .option.incorrect{border:2px solid var(--bad);background:rgba(239,68,68,0.06)}
+    .small{font-size:13px;color:var(--muted)}
+    .score{font-weight:700}
+    footer{margin-top:16px;color:var(--muted);font-size:13px}
+    .hint{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;margin-top:10px}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.06)}
+    .big{font-size:28px}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#022; border:none}
+    .credits{font-size:12px;color:var(--muted)}
+    @media (max-width:700px){.container{padding:12px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Jogo/Apresentação: Cannabis em Animais</h1>
+        <div class="small">Formato: apresentação interativa + quiz | Objetivo: ensinar conceitos básicos de forma segura</div>
+      </div>
+      <div class="controls">
+        <button id="restart">Reiniciar</button>
+        <button id="toggle-sound">Som: ligado</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-index="0">
+        <h2>Bem-vindo!</h2>
+        <p>Este é um jogo no formato de apresentação sobre <strong>cannabis em animais</strong>. Ele combina informações educativas com questões interativas para checar o entendimento.</p>
+        <div class="hint">Atenção: este conteúdo é informativo. Para decisões médicas sobre animais procure sempre um médico veterinário.</div>
+        <div class="nav">
+          <div class="small">Slide 1 de 7</div>
+          <div>
+            <button class="btn-primary" id="next-0">Começar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Conceitos básicos -->
+      <section class="slide" data-index="1">
+        <h2>O que é cannabis?</h2>
+        <p>"Cannabis" refere-se a plantas do gênero Cannabis, que contêm compostos ativos chamados canabinoides. Em humanos e animais, alguns canabinoides interagem com o sistema endocanabinoide.</p>
+        <div class="small">Exemplos de canabinoides: THC (psicoativo) e CBD (não-psicoativo, em muitas formulações comerciais).</div>
+        <div class="nav">
+          <button id="prev-1">Voltar</button>
+          <div>
+            <button id="next-1">Próximo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Riscos gerais -->
+      <section class="slide" data-index="2">
+        <h2>Riscos e segurança</h2>
+        <ul>
+          <li>Animais metabolizam substâncias de maneira diferente de humanos.</li>
+          <li>O THC pode ser tóxico para cães e gatos em doses relativamente baixas.</li>
+          <li>Produtos não regulamentados podem conter contaminantes.</li>
+        </ul>
+        <div class="hint">Lembrete: nunca administrar medicamentos humanos a animais sem orientação de um veterinário.</div>
+        <div class="nav">
+          <button id="prev-2">Voltar</button>
+          <div>
+            <button id="next-2">Próximo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Mitos -->
+      <section class="slide" data-index="3">
+        <h2>Mitos comuns</h2>
+        <ol>
+          <li>"CBD cura tudo" — explicação: pesquisas são limitadas; existem indicações, mas evidência robusta varia por condição.</li>
+          <li>"Se é natural, é seguro" — nem sempre; dose e exposição importam.</li>
+        </ol>
+        <div class="nav">
+          <button id="prev-3">Voltar</button>
+          <div>
+            <button id="next-3">Quiz: Teste seus conhecimentos</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Quiz -->
+      <section class="slide" data-index="4">
+        <h2>Quiz rápido</h2>
+        <p class="small">Escolha a alternativa correta. Pontos: +10 por acerto. Você pode errar e ver a explicação.</p>
+        <div id="question-area">
+          <!-- Render JS -->
+        </div>
+        <div class="nav">
+          <button id="prev-4">Voltar</button>
+          <div>
+            <button id="next-4" disabled>Próximo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Resultado -->
+      <section class="slide" data-index="5">
+        <h2>Resultado</h2>
+        <p>Seu placar: <span id="score" class="score">0</span> pontos</p>
+        <p id="result-msg" class="big"></p>
+        <div class="nav">
+          <button id="prev-5">Voltar</button>
+          <div>
+            <button id="next-5">Mais recursos</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Recursos e notas finais -->
+      <section class="slide" data-index="6">
+        <h2>Recursos e notas finais</h2>
+        <p class="small">Este material é educativo. Para informações clínicas e protocolos, consulte publicações científicas e seu médico veterinário de confiança.</p>
+        <p class="credits">Sugestões: adicionar referências locais, links para artigos revisados por pares e orientações veterinárias.</p>
+        <div class="nav">
+          <div class="small">Fim da apresentação</div>
+          <div>
+            <button id="restart-2">Jogar novamente</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="progress" aria-hidden="true" style="margin-bottom:8px"><div class="bar" id="progressbar"></div></div>
+      <div class="credits">Criado automaticamente — personalize perguntas, textos e imagens conforme necessário.</div>
+    </footer>
+  </div>
+
+  <script>
+    // App state
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    const total = slides.length;
+    const progress = document.getElementById('progressbar');
+    let score = 0;
+    let soundOn = true;
+
+    // Quiz questions (editable)
+    const questions = [
+      {
+        q: 'Qual canabinoide é tipicamente associado a efeitos psicoativos e intoxicação em cães?',
+        options: ['CBD', 'THC', 'CBG', 'Vitamina D'],
+        answer: 1,
+        explanation: 'O THC é o principal canabinoide psicoativo e está relacionado a sinais de intoxicação em animais.'
+      },
+      {
+        q: 'Se um cão ingeriu um produto com THC, o que fazer primeiro?',
+        options: ['Dar banho no cão', 'Levar ao veterinário imediatamente', 'Dar leite com açúcar', 'Deixar descansar em casa'],
+        answer: 1,
+        explanation: 'Procure atendimento veterinário — não tente tratar em casa sem orientação.'
+      },
+      {
+        q: 'Produtos com CBD rotulados para humanos são sempre seguros para animais?',
+        options: ['Sim, sempre', 'Não necessariamente', 'Só se misturados com comida', 'Apenas para gatos'],
+        answer: 1,
+        explanation: 'Produtos humanos podem ter doses, solventes ou contaminantes inadequados; consultar um veterinário é essencial.'
+      }
+    ];
+
+    // Question rendering
+    function renderQuestion(index){
+      const area = document.getElementById('question-area');
+      const q = questions[index];
+      area.innerHTML = `\n        <div>\n          <div class=\"small\">Pergunta ${index+1} de ${questions.length}</div>\n          <h3>${q.q}</h3>\n          <div class=\"quiz-options\" id=\"opts\"></div>\n          <div id=\"explain\" class=\"hint\" style=\"display:none\"></div>\n        </div>`;
+      const opts = document.getElementById('opts');
+      q.options.forEach((opt,i)=>{
+        const el = document.createElement('div');
+        el.className='option';
+        el.tabIndex=0;
+        el.textContent = opt;
+        el.addEventListener('click', ()=> selectOption(el,i,q));
+        el.addEventListener('keydown',(e)=>{ if(e.key==='Enter') selectOption(el,i,q); });
+        opts.appendChild(el);
+      });
+      // enable/disable next
+      document.getElementById('next-4').disabled = true;
+    }
+
+    function selectOption(el,i,q){
+      const opts = document.querySelectorAll('.option');
+      opts.forEach(o=>o.style.pointerEvents='none');
+      const explain = document.getElementById('explain');
+      if(i === q.answer){
+        el.classList.add('correct');
+        score += 10;
+        explain.textContent = 'Correto! ' + q.explanation;
+      } else {
+        el.classList.add('incorrect');
+        // show correct one
+        opts[q.answer].classList.add('correct');
+        explain.textContent = 'Incorreto. ' + q.explanation;
+      }
+      explain.style.display='block';
+      document.getElementById('next-4').disabled = false;
+      updateScoreDisplay();
+    }
+
+    function updateScoreDisplay(){
+      const s = document.getElementById('score');
+      if(s) s.textContent = score;
+    }
+
+    // Navigation
+    function show(index){
+      slides.forEach(s=>s.classList.remove('active'));
+      slides[index].classList.add('active');
+      current = index;
+      const ratio = ((index+1)/total)*100;
+      progress.style.width = ratio + '%';
+      // special render for quiz slide
+      if(index === 4){
+        renderQuestion(0);
+        quizIndex = 0;
+      }
+      if(index === 5){
+        // result slide
+        updateScoreDisplay();
+        const msg = document.getElementById('result-msg');
+        if(score >= 20) msg.textContent = 'Excelente — você entendeu os pontos principais.';
+        else if(score >= 10) msg.textContent = 'Bom — reveja alguns pontos e tente novamente.';
+        else msg.textContent = 'Reveja a apresentação e tente novamente.';
+      }
+    }
+
+    // buttons
+    document.getElementById('next-0').addEventListener('click', ()=> show(1));
+    document.getElementById('next-1').addEventListener('click', ()=> show(2));
+    document.getElementById('next-2').addEventListener('click', ()=> show(3));
+    document.getElementById('next-3').addEventListener('click', ()=> show(4));
+    document.getElementById('prev-1').addEventListener('click', ()=> show(0));
+    document.getElementById('prev-2').addEventListener('click', ()=> show(1));
+    document.getElementById('prev-3').addEventListener('click', ()=> show(2));
+    document.getElementById('prev-4').addEventListener('click', ()=> show(3));
+    document.getElementById('prev-5').addEventListener('click', ()=> show(4));
+    document.getElementById('next-5').addEventListener('click', ()=> show(6));
+    document.getElementById('restart').addEventListener('click', resetAll);
+    document.getElementById('restart-2').addEventListener('click', resetAll);
+
+    // quiz next button logic
+    let quizIndex = 0;
+    document.getElementById('next-4').addEventListener('click', ()=>{
+      quizIndex++;
+      if(quizIndex < questions.length){
+        renderQuestion(quizIndex);
+      } else {
+        // go to result
+        show(5);
+      }
+    });
+
+    // sound toggle (placeholder)
+    document.getElementById('toggle-sound').addEventListener('click', (e)=>{
+      soundOn = !soundOn;
+      e.target.textContent = 'Som: ' + (soundOn ? 'ligado' : 'desligado');
+    });
+
+    function resetAll(){
+      score = 0;
+      updateScoreDisplay();
+      quizIndex = 0;
+      renderQuestion(0);
+      show(0);
+    }
+
+    // init
+    show(0);
+
+    // Accessibility: keyboard shortcuts
+    window.addEventListener('keydown',(e)=>{
+      if(e.key === 'ArrowRight'){
+        if(current < total-1) show(current+1);
+      } else if(e.key === 'ArrowLeft'){
+        if(current > 0) show(current-1);
+      }
+    });
+
+  </script>
+</body>
+</html>
